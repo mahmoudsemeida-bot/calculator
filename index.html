@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="آلة حاسبة عربية سريعة مع سجل عمليات ودعم لوحة المفاتيح."
+    />
+    <title>حاسبتي اليومية</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="calculator-card" aria-label="تطبيق آلة حاسبة">
+        <header class="hero-bar">
+          <div>
+            <p class="eyebrow">حاسبة ويب جاهزة للنشر</p>
+            <h1>حاسبتي اليومية</h1>
+          </div>
+          <span class="status-chip">تعمل مباشرة من المتصفح</span>
+        </header>
+
+        <section class="display-panel" aria-live="polite">
+          <p class="display-label">المعادلة الحالية</p>
+          <p class="expression-line" id="expressionLine">0</p>
+          <p class="display-label">النتيجة</p>
+          <p class="result-line" id="resultLine">0</p>
+        </section>
+
+        <section class="controls-panel">
+          <div class="button-grid" role="group" aria-label="أزرار الآلة الحاسبة">
+            <button type="button" class="btn btn-soft" data-action="clear">AC</button>
+            <button type="button" class="btn btn-soft" data-action="backspace">⌫</button>
+            <button type="button" class="btn btn-soft" data-value="%">%</button>
+            <button type="button" class="btn btn-operator" data-value="/">÷</button>
+
+            <button type="button" class="btn btn-soft" data-value="(">(</button>
+            <button type="button" class="btn btn-soft" data-value=")">)</button>
+            <button type="button" class="btn btn-soft" data-value=".">.</button>
+            <button type="button" class="btn btn-operator" data-value="*">×</button>
+
+            <button type="button" class="btn" data-value="7">7</button>
+            <button type="button" class="btn" data-value="8">8</button>
+            <button type="button" class="btn" data-value="9">9</button>
+            <button type="button" class="btn btn-operator" data-value="-">-</button>
+
+            <button type="button" class="btn" data-value="4">4</button>
+            <button type="button" class="btn" data-value="5">5</button>
+            <button type="button" class="btn" data-value="6">6</button>
+            <button type="button" class="btn btn-operator" data-value="+">+</button>
+
+            <button type="button" class="btn" data-value="1">1</button>
+            <button type="button" class="btn" data-value="2">2</button>
+            <button type="button" class="btn" data-value="3">3</button>
+            <button type="button" class="btn btn-accent btn-equals" data-action="calculate">=</button>
+
+            <button type="button" class="btn btn-zero" data-value="0">0</button>
+          </div>
+
+          <div class="helper-strip">
+            <span>يدعم الكيبورد: الأرقام، العمليات، Enter، Backspace</span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="history-card" aria-label="سجل العمليات">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">سجل سريع</p>
+            <h2>آخر العمليات</h2>
+          </div>
+          <button type="button" class="secondary-action" id="clearHistoryButton">
+            مسح السجل
+          </button>
+        </div>
+
+        <div class="history-actions">
+          <button type="button" class="secondary-action" id="copyResultButton">
+            نسخ آخر نتيجة
+          </button>
+          <p class="helper-note" id="copyFeedback">اضغط على أي عملية لإعادة استخدامها.</p>
+        </div>
+
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">لا توجد عمليات بعد.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
